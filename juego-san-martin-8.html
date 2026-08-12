@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Valores del General San Martín</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Fredoka',cursive,sans-serif;background:linear-gradient(135deg,#e0f2fe 0%,#fef3c7 100%);min-height:100vh}
+.bounce-custom{animation:bounce 2s infinite}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) translateX(-50%)}to{opacity:1;transform:translateY(0) translateX(-50%)}}
+.toast-enter{animation:slideUp .3s ease-out forwards}
+</style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 md:p-8">
+<header class="text-center mb-6 max-w-2xl">
+<div class="inline-block bg-amber-100 border-4 border-amber-400 rounded-full px-6 py-2 shadow-md mb-2">
+<span class="text-amber-700 font-bold text-lg md:text-xl">🇦🇷 ¡Aventuras con Don José de San Martín! 🌟</span>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">Los Valores de Nuestro Héroe</h1>
+<p class="text-gray-600 text-sm md:text-base mt-1">Un juego interactivo para jugar, aprender y compartir en familia.</p>
+</header>
+
+<main id="app" class="w-full max-w-3xl bg-white rounded-3xl shadow-2xl p-6 md:p-10 border-8 border-sky-200 relative overflow-hidden mb-6">
+
+<div id="screen-home" class="text-center flex flex-col items-center py-4">
+<div class="text-6xl md:text-8xl mb-3 bounce-custom">🎖️</div>
+<h2 class="text-2xl md:text-3xl font-bold text-sky-800 mb-2">¡Hola amiguito o amiguita!</h2>
+<p class="text-gray-600 max-w-md mb-6 text-sm md:text-base">El General San Martín nos dejó hermosas enseñanzas para ser buenas personas. ¿Querés descubrirlas jugando y ganando medallas?</p>
+<div class="flex flex-col sm:flex-row gap-3 w-full justify-center flex-wrap">
+<button onclick="startGame()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg py-3 px-6 rounded-2xl shadow-lg">🎮 ¡Comenzar el Juego!</button>
+<button onclick="showFamilySection()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg py-3 px-6 rounded-2xl shadow-lg">👨‍👩‍👧‍👦 Sección en Familia</button>
+</div>
+</div>
+
+<div id="screen-game" class="hidden">
+<div class="flex justify-between items-center mb-6 bg-sky-50 p-3 rounded-xl border border-sky-200">
+<span id="level-indicator" class="font-bold text-sky-700 text-lg">Misión 1 de 6</span>
+<div class="flex items-center gap-2">
+<span class="text-amber-500 font-bold text-lg">🏅 Medallas: <span id="score">0</span></span>
+<button onclick="playSoundCurrentMaxi()" class="bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-sm font-bold">🔊 Escuchar</button>
+</div></div>
+<div class="text-center my-4">
+<div id="maxi-icon" class="text-5xl md:text-7xl mb-2">❤️</div>
+<h3 id="maxi-title" class="text-xl md:text-2xl font-bold text-gray-800 mb-2"></h3>
+<p id="maxi-desc" class="text-gray-600 text-sm md:text-base px-4 bg-yellow-50 border-2 border-dashed border-yellow-300 rounded-2xl p-3 my-2 inline-block"></p>
+</div>
+<div class="bg-gray-50 rounded-2xl p-5 border-2 border-gray-200 mb-4">
+<h4 class="font-bold text-gray-700 text-center mb-3">¿Qué harías en esta situación?</h4>
+<p id="question-text" class="text-gray-800 text-center font-semibold mb-4"></p>
+<div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+</div>
+<div id="feedback-box" class="hidden text-center p-3 rounded-xl font-bold text-base mb-3"></div>
+<div class="flex justify-between items-center">
+<button onclick="goHome()" class="bg-gray-200 text-gray-700 font-bold py-2 px-4 rounded-xl text-sm">🏠 Inicio</button>
+<button id="next-btn" onclick="nextMission()" class="hidden bg-sky-500 text-white font-bold py-2 px-5 rounded-xl shadow-md">Siguiente Misión ➡️</button>
+</div>
+</div>
+
+<div id="screen-win" class="hidden text-center py-4">
+<div class="text-7xl mb-3 animate-bounce">🏆</div>
+<h2 class="text-2xl md:text-3xl font-bold text-amber-600 mb-2">¡Felicitaciones!</h2>
+<p class="text-gray-700 mb-4">¡Completaste todas las misiones y ganaste el título de <strong>Guerrerito de los Valores</strong>! San Martín estaría muy orgulloso de vos.</p>
+<div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-4">
+<h4 class="font-bold text-sky-800 mb-1">💡 Reto para hacer con tu familia:</h4>
+<p id="family-challenge-final" class="text-gray-700 text-sm"></p>
+</div>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="restartGame()" class="bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-xl">🔄 Jugar de Nuevo</button>
+<button onclick="showFamilySection()" class="bg-amber-500 text-white font-bold py-2.5 px-5 rounded-xl">👨‍👩‍👧‍👦 Ideas para la Familia</button>
+<button onclick="goHome()" class="bg-gray-200 text-gray-700 font-bold py-2.5 px-5 rounded-xl">🏠 Volver al Inicio</button>
+</div>
+</div>
+
+<div id="screen-family" class="hidden py-2">
+<div class="flex justify-between items-center mb-3"><h2 class="text-xl md:text-2xl font-bold text-amber-700">👨‍👩‍👧‍👦 Espacio en Familia</h2><button onclick="goHome()" class="bg-gray-200 text-gray-700 font-bold px-3 py-1.5 rounded-xl text-xs">🏠 Inicio</button></div>
+<p class="text-gray-600 mb-4 text-sm">Estimadas familias: Las máximas que San Martín escribió para su hija Merceditas son un tesoro para guiar el crecimiento. Aquí propuestas sencillas para hacer en casa:</p>
+<div class="space-y-3 mb-4">
+<div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-xl"><h3 class="font-bold text-amber-900">❤️ Amar y respetar a los demás</h3><p><strong>Idea en casa:</strong> Frasco de palabras lindas. Cada noche díganse algo positivo que hizo el otro.</p></div>
+<div class="bg-sky-50 border-l-4 border-sky-500 p-3 rounded-r-xl"><h3 class="font-bold text-sky-900">🤝 Ayudar a quien lo necesita</h3><p><strong>Idea en casa:</strong> Ordenar juguetes o ropa que ya no usen para regalar y colaborar en el hogar.</p></div>
+<div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl"><h3 class="font-bold text-emerald-900">✨ Decir siempre la verdad</h3><p><strong>Idea en casa:</strong> Charlar sobre cómo decir la verdad, aunque cueste, fortalece la confianza familiar.</p></div>
+<div class="bg-purple-50 border-l-4 border-purple-500 p-3 rounded-r-xl"><h3 class="font-bold text-purple-900">🧩 Aprender con esfuerzo</h3><p><strong>Idea en casa:</strong> Armar un rompecabezas juntos y hablar sobre cómo intentar varias veces ayuda a crecer.</p></div>
+<div class="bg-pink-50 border-l-4 border-pink-500 p-3 rounded-r-xl"><h3 class="font-bold text-pink-900">😊 Ser amables con todos</h3><p><strong>Idea en casa:</strong> Saludar con una sonrisa cálida a vecinos y comerciantes del barrio.</p></div>
+<div class="bg-orange-50 border-l-4 border-orange-500 p-3 rounded-r-xl"><h3 class="font-bold text-orange-900">🧸 Cuidar lo que compartimos</h3><p><strong>Idea en casa:</strong> Compartir juegos de mesa cuidando y guardando todo al terminar.</p></div>
+</div>
+<button onclick="startGame()" class="bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-xl">🎮 ¡Jugar Ahora!</button>
+</div>
+</main>
+<footer class="text-center text-gray-500 text-xs mb-8">Creado con amor para los jardines de infantes 🇦🇷 • Valores que nos guían</footer>
+
+<script>
+const maxims=[
+{icon:"❤️",title:"Amar y respetar a los demás",desc:"San Martín quería que todos nos tratemos con mucho cariño y respeto, sin importar cómo seamos.",question:"Llegó un nuevo compañero al jardín y está un poquito tímido en un rincón. ¿Qué hacés?",options:[{text:"Me acerco con una sonrisa a invitarlo a jugar con mis juguetes.",correct:true,feedback:"¡Muy bien! Acercarte con amor y respeto hace feliz al nuevo amigo."},{text:"Hago de cuenta que no lo veo y sigo jugando solo.",correct:false,feedback:"Mmm... San Martín nos enseñó a ser amables y atentos con los demás."}],familyTask:"En casa, conversen sobre cómo podemos hacer sentir bienvenidos a quienes nos rodean."},
+{icon:"🤝",title:"Ayudar a quien lo necesita",desc:"Ser solidarios y dar una mano a los demás nos hace mejores personas.",question:"A tu amigo se le cayeron todos los lápices de colores al piso. ¿Qué hacés?",options:[{text:"Me agacho rápidamente y lo ayudo a juntarlos con alegría.",correct:true,feedback:"¡Excelente! Ayudar a quien lo necesita es un acto de gran bondad."},{text:"Sigo caminando para que no se me caigan los míos.",correct:false,feedback:"¡Oh no! Ayudar a un amigo en apuros es muy importante."}],familyTask:"Preparen juntos una merienda o ayuda para alguien que lo necesite en el barrio."},
+{icon:"✨",title:"Decir siempre la verdad",desc:"La verdad nos da confianza y nos hace vivir tranquilos.",question:"Sin querer, rompiste un vasito de plástico jugando adentro de la casa. ¿Qué le decís a mamá o papá?",options:[{text:"Voy de frente y les digo la verdad con cuidado: 'Se me rompió sin querer'.",correct:true,feedback:"¡Muy bien! Decir la verdad siempre demuestra honestidad y confianza."},{text:"Me quedo callado y culpo al perro.",correct:false,feedback:"¡Cuidado! Decir la verdad, aunque cueste un poquito, es lo correcto."}],familyTask:"Conversen sobre la importancia de confiar en la familia diciendo siempre la verdad."},
+{icon:"🧩",title:"Aprender con esfuerzo",desc:"Poner ganas y no rendirnos cuando algo es difícil nos ayuda a crecer.",question:"Estás intentando armar una torre de bloques muy alta, pero se cae antes de terminar. ¿Qué hacés?",options:[{text:"Respiro hondo, sonrío y lo vuelvo a intentar con más paciencia.",correct:true,feedback:"¡Genial! Con esfuerzo y práctica todo sale mejor."},{text:"Me enojo, tiro los bloques y no juego más.",correct:false,feedback:"¡No te rindas! A veces las cosas llevan un poquito más de práctica."}],familyTask:"Busquen un juego de mesa o rompecabezas desafiante para armar juntos en familia."},
+{icon:"😊",title:"Ser amables con todos",desc:"Una sonrisa y un trato amable alegran el día de cualquier persona.",question:"Te encontrás con el portero o la portera del jardín en la puerta. ¿Qué hacés?",options:[{text:"Lo saludo con una gran sonrisa y le digo '¡Buen día!'.",correct:true,feedback:"¡Hermoso! La amabilidad es una llave mágica que abre corazones."},{text:"Miro para abajo y paso de largo sin saludar.",correct:false,feedback:"¡Uy! Un saludo amable le alegra el día a cualquiera."}],familyTask:"Practiquen saludar amablemente a todos los vecinos y trabajadores del barrio."},
+{icon:"🧸",title:"Cuidar lo que compartimos",desc:"Cuidar las cosas de la salita y de casa demuestra responsabilidad.",question:"Terminaste de usar los libros de cuentos del rincón de lectura. ¿Qué hacés?",options:[{text:"Los guardo ordenados en su lugar para que otros compañeros puedan leerlos bien.",correct:true,feedback:"¡Perfecto! Cuidar lo compartido es cuidar a los demás."},{text:"Los dejo tirados arriba de la sillita y me voy corriendo.",correct:false,feedback:"¡Oh no! Las cosas de todos se cuidan y se ordenan al terminar."}],familyTask:"Organicen el sector de juguetes de la casa dejando cada cosa en su lugar."}
+];
+let currentLevel=0,score=0;
+function speakText(text){if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}}
+function playSoundCurrentMaxi(){let m=maxims[currentLevel];speakText(m.title+". "+m.desc+". "+m.question)}
+function showScreen(id){["screen-home","screen-game","screen-win","screen-family"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function startGame(){currentLevel=0;score=0;showScreen("screen-game");loadMission()}
+function showFamilySection(){showScreen("screen-family");speakText("Espacio en familia. Aquí encontrarán ideas y actividades para compartir en casa.")}
+function goHome(){showScreen("screen-home");if("speechSynthesis"in window)speechSynthesis.cancel()}
+function loadMission(){
+if(currentLevel>=maxims.length){showWinScreen();return}
+let m=maxims[currentLevel];document.getElementById("level-indicator").innerText=`Misión ${currentLevel+1} de ${maxims.length}`;document.getElementById("score").innerText=score;document.getElementById("maxi-icon").innerText=m.icon;document.getElementById("maxi-title").innerText=m.title;document.getElementById("maxi-desc").innerText=m.desc;document.getElementById("question-text").innerText=m.question;
+let c=document.getElementById("options-container");c.innerHTML="";document.getElementById("feedback-box").classList.add("hidden");document.getElementById("next-btn").classList.add("hidden");
+[...m.options].sort(()=>Math.random()-.5).forEach(o=>{let b=document.createElement("button");b.className="w-full text-left p-3.5 rounded-xl border-2 border-sky-300 bg-white hover:bg-sky-50 font-medium text-gray-800 shadow-sm";b.innerHTML=`<span class="bg-sky-200 text-sky-800 font-bold px-2.5 py-1 rounded-lg">💡</span> ${o.text}`;b.onclick=()=>selectOption(o);c.appendChild(b)});playSoundCurrentMaxi()
+}
+function selectOption(o){let f=document.getElementById("feedback-box");f.classList.remove("hidden");document.querySelectorAll("#options-container button").forEach(b=>b.disabled=true);if(o.correct){score+=10;document.getElementById("score").innerText=score;f.className="text-center p-3 rounded-xl font-bold mb-3 bg-emerald-100 text-emerald-800 border-2 border-emerald-300";f.innerHTML="🌟 ¡Excelente! "+o.feedback;speakText("¡Excelente! "+o.feedback)}else{f.className="text-center p-3 rounded-xl font-bold mb-3 bg-amber-100 text-amber-900 border-2 border-amber-300";f.innerHTML="💡 ¡Casi! "+o.feedback;speakText("¡Casi! "+o.feedback)}document.getElementById("next-btn").classList.remove("hidden")}
+function nextMission(){currentLevel++;loadMission()}
+function showWinScreen(){showScreen("screen-win");document.getElementById("family-challenge-final").innerText=maxims[Math.floor(Math.random()*maxims.length)].familyTask;speakText("¡Felicitaciones! Completaste todas las misiones y ganaste el título de Guerrerito de los Valores.")}
+function restartGame(){startGame()}
+</script>
+</body>
+</html>
